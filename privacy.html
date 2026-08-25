@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Privacy Policy — MoneyPlan Mobile</title>
+  <meta name="description" content="Privacy Policy for MoneyPlan Mobile app. Learn how your financial data, Mobile Money transactions, and local SQLite data are handled.">
+  <meta name="theme-color" content="#F3F5F9">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            app: {
+              lightBg: '#F3F5F9',
+              lightCard: '#FFFFFF',
+              lightSurface: '#F8FAFC',
+              lightBorder: '#E5E9F0',
+              textPrimary: '#111827',
+              textSecondary: '#64748B',
+              textMuted: '#94A3B8',
+              neonGreen: '#76E025',
+              neonGreenDark: '#047857',
+              emerald: '#10B981',
+              oceanBlue: '#0284C7',
+              cobaltSky: '#1D4ED8',
+              skyBlue: '#38BDF8',
+              obsidianCard: '#18181B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'light-card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-app-lightBg text-app-textPrimary font-sans antialiased overflow-x-hidden selection:bg-app-neonGreen selection:text-slate-950">
+
+  <!-- Atmospheric Glow -->
+  <div class="fixed w-[400px] h-[400px] rounded-full bg-blue-100/60 blur-[100px] top-[-50px] left-[-50px] pointer-events-none z-0"></div>
+  <div class="fixed w-[400px] h-[400px] rounded-full bg-emerald-100/50 blur-[100px] top-[40%] right-[-80px] pointer-events-none z-0"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+    <!-- Header Navigation -->
+    <header class="py-4 px-4 sm:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white/95 backdrop-blur-md rounded-full px-5 py-3 flex items-center justify-between border border-app-lightBorder shadow-light-card">
+          <a href="index.html" class="flex items-center gap-2.5 group">
+            <img src="logo.png" alt="MoneyPlan Logo" class="w-8 h-8 rounded-xl object-contain shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-app-textPrimary">Money<span class="text-app-oceanBlue">Plan</span></span>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <a href="index.html" class="text-xs sm:text-sm font-semibold text-app-textSecondary hover:text-app-oceanBlue transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+              <span>Back to Home</span>
+            </a>
+            <a href="app-release.apk" download="MoneyPlan.apk" class="hidden sm:flex rounded-full bg-app-obsidianCard px-4 py-2 text-white font-bold text-xs shadow-md items-center gap-2 hover:bg-slate-800 transition-all">
+              <i class="fa-brands fa-android text-app-neonGreen"></i>
+              <span>Download APK</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full">
+      <div class="bg-white rounded-3xl p-6 sm:p-12 border border-app-lightBorder shadow-light-card space-y-8">
+        
+        <!-- Document Title -->
+        <div class="border-b border-app-lightBorder pb-6 space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-app-oceanBlue text-xs font-mono font-bold uppercase">
+            <i class="fa-solid fa-shield-halved"></i> Privacy & Data Policy
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-app-textPrimary">
+            Privacy Policy
+          </h1>
+          <p class="text-xs sm:text-sm text-app-textMuted font-mono">
+            Last Updated: August 25, 2026 • Effective Version: 1.2.0
+          </p>
+        </div>
+
+        <!-- Section 1: Overview -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-50 text-app-oceanBlue flex items-center justify-center text-sm">1</span>
+            Overview & Core Philosophy
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            At MoneyPlan Technologies ("MoneyPlan", "we", "us", or "our"), we firmly believe that your financial life belongs exclusively to you. MoneyPlan is built from the ground up as an <strong class="text-app-textPrimary">offline-first, client-side budgeting tool</strong>. We do not sell, rent, or monetize your personal budget data, income figures, or expense records to third-party advertisers or brokers.
+          </p>
+        </section>
+
+        <!-- Section 2: Local SQLite Data Storage -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-app-neonGreenDark flex items-center justify-center text-sm">2</span>
+            Local Device Storage (SQLite)
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            All user-entered data—including your monthly inflow, custom categories, zero-based allocations, savings goal progress, and timeline events—is stored locally in an encrypted <strong class="text-app-textPrimary">SQLite database</strong> on your physical Android device.
+          </p>
+          <ul class="list-disc list-inside text-sm text-app-textSecondary space-y-1.5 pl-2">
+            <li>Your budget data remains accessible 100% offline without requiring an active internet connection.</li>
+            <li>We do not upload or mirror your raw SQLite ledger to any central cloud server.</li>
+            <li>Uninstalling the application or clearing device app data will remove your local database unless you create an exported backup.</li>
+          </ul>
+        </section>
+
+        <!-- Section 3: Mobile Money & Payment Processing -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm">3</span>
+            Mobile Money & Payment Processing (Campay)
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            When you deposit into or withdraw from a Lockbox Savings bucket using <strong class="text-app-textPrimary">MTN Mobile Money</strong> or <strong class="text-app-textPrimary">Orange Money</strong>, transactions are handled via the licensed <strong class="text-app-textPrimary">Campay Payment Gateway</strong>:
+          </p>
+          <ul class="list-disc list-inside text-sm text-app-textSecondary space-y-1.5 pl-2">
+            <li><strong class="text-app-textPrimary">Zero PIN Storage:</strong> MoneyPlan never asks for, receives, or stores your Mobile Money secret PIN. PIN entry happens strictly on the telecom provider's secure USSD prompt on your handset.</li>
+            <li><strong class="text-app-textPrimary">Transaction Identifiers:</strong> Only transaction reference IDs, timestamps, amounts, and operator statuses are saved locally to provide your transaction history receipts.</li>
+          </ul>
+        </section>
+
+        <!-- Section 4: AI Financial Coach -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm">4</span>
+            AI Financial Coach & Natural Language Queries
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            When you interact with the 24/7 AI African Financial Coach, your prompt text is processed securely through API endpoints to generate contextual advice. We do not attach personally identifiable banking credentials to AI requests.
+          </p>
+        </section>
+
+        <!-- Section 5: Biometric Authentication -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm">5</span>
+            Device Biometric Security (Fingerprint / Face ID)
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            If you enable Biometric App Lock, MoneyPlan utilizes your device's native Android BiometricPrompt hardware security module (KeyStore). MoneyPlan never accesses or records your raw fingerprint or facial scan data.
+          </p>
+        </section>
+
+        <!-- Section 6: User Rights & Data Erasure -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-sm">6</span>
+            Data Control & Deletion
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            Because your financial records live locally on your device, you have unconditional control over your data. You can erase all records anytime by navigating to <strong class="text-app-textPrimary">Settings → Reset Database</strong> or by clearing app storage via your Android OS settings.
+          </p>
+        </section>
+
+        <!-- Section 7: Contact -->
+        <section class="space-y-3 pt-4 border-t border-app-lightBorder">
+          <h2 class="font-display font-bold text-lg text-app-textPrimary">
+            Contact & Privacy Inquiries
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            For questions, feedback, or privacy inquiries regarding MoneyPlan Mobile, reach us at:
+          </p>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-app-textPrimary space-y-1">
+            <div>MoneyPlan Technologies</div>
+            <div class="text-app-textSecondary">Headquarters: Douala, Cameroon (CEMAC Zone)</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-app-lightBorder bg-white py-8 px-4 sm:px-8 text-xs text-app-textMuted mt-12">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-2">
+          <img src="logo.png" alt="MoneyPlan Logo" class="w-5 h-5 rounded-md object-contain">
+          <span class="font-display font-bold text-app-textPrimary">MoneyPlan Mobile</span>
+          <span>© 2026 MoneyPlan Technologies.</span>
+        </div>
+        <div class="flex items-center gap-4 text-app-textSecondary font-medium">
+          <a href="index.html" class="hover:text-app-oceanBlue transition-colors">Home</a>
+          <a href="terms.html" class="hover:text-app-oceanBlue transition-colors">Terms of Service</a>
+          <a href="app-release.apk" download="MoneyPlan.apk" class="text-app-oceanBlue font-bold hover:underline">Download APK</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

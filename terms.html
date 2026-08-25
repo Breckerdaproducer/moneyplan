@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Terms & Conditions — MoneyPlan Mobile</title>
+  <meta name="description" content="Terms and Conditions of service for MoneyPlan Mobile app, zero-based budgeting, Mobile Money lockbox savings, and AI financial coach.">
+  <meta name="theme-color" content="#F3F5F9">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            app: {
+              lightBg: '#F3F5F9',
+              lightCard: '#FFFFFF',
+              lightSurface: '#F8FAFC',
+              lightBorder: '#E5E9F0',
+              textPrimary: '#111827',
+              textSecondary: '#64748B',
+              textMuted: '#94A3B8',
+              neonGreen: '#76E025',
+              neonGreenDark: '#047857',
+              emerald: '#10B981',
+              oceanBlue: '#0284C7',
+              cobaltSky: '#1D4ED8',
+              skyBlue: '#38BDF8',
+              primaryAmber: '#FFB800',
+              obsidianCard: '#18181B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'light-card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-app-lightBg text-app-textPrimary font-sans antialiased overflow-x-hidden selection:bg-app-neonGreen selection:text-slate-950">
+
+  <!-- Atmospheric Glow -->
+  <div class="fixed w-[400px] h-[400px] rounded-full bg-blue-100/60 blur-[100px] top-[-50px] left-[-50px] pointer-events-none z-0"></div>
+  <div class="fixed w-[400px] h-[400px] rounded-full bg-amber-100/50 blur-[100px] top-[40%] right-[-80px] pointer-events-none z-0"></div>
+
+  <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+    <!-- Header Navigation -->
+    <header class="py-4 px-4 sm:px-8">
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white/95 backdrop-blur-md rounded-full px-5 py-3 flex items-center justify-between border border-app-lightBorder shadow-light-card">
+          <a href="index.html" class="flex items-center gap-2.5 group">
+            <img src="logo.png" alt="MoneyPlan Logo" class="w-8 h-8 rounded-xl object-contain shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-app-textPrimary">Money<span class="text-app-oceanBlue">Plan</span></span>
+          </a>
+
+          <div class="flex items-center gap-3">
+            <a href="index.html" class="text-xs sm:text-sm font-semibold text-app-textSecondary hover:text-app-oceanBlue transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+              <span>Back to Home</span>
+            </a>
+            <a href="app-release.apk" download="MoneyPlan.apk" class="hidden sm:flex rounded-full bg-app-obsidianCard px-4 py-2 text-white font-bold text-xs shadow-md items-center gap-2 hover:bg-slate-800 transition-all">
+              <i class="fa-brands fa-android text-app-neonGreen"></i>
+              <span>Download APK</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-8 py-8 sm:py-12 w-full">
+      <div class="bg-white rounded-3xl p-6 sm:p-12 border border-app-lightBorder shadow-light-card space-y-8">
+        
+        <!-- Document Title -->
+        <div class="border-b border-app-lightBorder pb-6 space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-app-neonGreenDark text-xs font-mono font-bold uppercase">
+            <i class="fa-solid fa-file-contract"></i> Legal Agreement
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-app-textPrimary">
+            Terms & Conditions
+          </h1>
+          <p class="text-xs sm:text-sm text-app-textMuted font-mono">
+            Last Updated: August 25, 2026 • Effective Version: 1.2.0
+          </p>
+        </div>
+
+        <!-- Section 1: Agreement to Terms -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-50 text-app-oceanBlue flex items-center justify-center text-sm">1</span>
+            Acceptance of Terms
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            By installing, downloading, or using <strong class="text-app-textPrimary">MoneyPlan Mobile</strong> ("the Application"), you agree to be legally bound by these Terms & Conditions. If you do not agree with any portion of these terms, please discontinue using the Application and uninstall the APK package from your device.
+          </p>
+        </section>
+
+        <!-- Section 2: Budgeting Methodology -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-app-neonGreenDark flex items-center justify-center text-sm">2</span>
+            Zero-Based Budgeting & Calculations
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            MoneyPlan provides zero-based allocation tools, category calculators (Fixed, Percentage, Hybrid rules), and inflow tracking. You acknowledge that financial calculations provided by the Application rely on user-entered data and configured formulas. Users remain solely responsible for the accuracy of their financial entries.
+          </p>
+        </section>
+
+        <!-- Section 3: Lockbox Savings & Mobile Money -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-sm">3</span>
+            Lockbox Savings & Mobile Money (MTN & Orange)
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            MoneyPlan facilitates savings goal contributions and withdrawals via authorized telecom payment integrations (Campay gateway):
+          </p>
+          <ul class="list-disc list-inside text-sm text-app-textSecondary space-y-1.5 pl-2">
+            <li><strong class="text-app-textPrimary">Lockbox Discipline:</strong> Goal buckets set to "Locked" enforce a mathematical barrier against premature withdrawal until 100% of the target amount is achieved.</li>
+            <li><strong class="text-app-textPrimary">Telecom Carrier Fees:</strong> Standard operator USSD and cash-in/cash-out transaction fees imposed by MTN Cameroon, Orange Cameroun, or corresponding telecom providers are determined by respective telecom tariffs.</li>
+            <li><strong class="text-app-textPrimary">PIN Security:</strong> You must never share your Mobile Money PIN with third parties. MoneyPlan staff will never request your PIN or SMS OTP codes.</li>
+          </ul>
+        </section>
+
+        <!-- Section 4: AI Financial Coach Disclaimer -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-sm">4</span>
+            AI Financial Coach Disclaimer
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            The 24/7 AI African Financial Coach is powered by automated artificial intelligence models designed for <strong class="text-app-textPrimary">educational, contextual, and budgeting guidance only</strong>. AI responses do not constitute certified accounting, financial planning, legal, or tax advisory services. MoneyPlan is not liable for commercial or personal decisions made on the basis of AI recommendations.
+          </p>
+        </section>
+
+        <!-- Section 5: Currency Fixed Peg & FX Engine -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-sky-50 text-app-oceanBlue flex items-center justify-center text-sm">5</span>
+            Foreign Exchange & Fixed Peg Rates
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            The CFA Franc (XAF / XOF) fixed parity against the Euro (1 EUR = 655.957 CFA) reflects the institutional monetary convention established by the Bank of Central African States (BEAC) and the Central Bank of West African States (BCEAO). Live rates for non-pegged currencies (USD, GBP, NGN, GHS) are provided for reference only.
+          </p>
+        </section>
+
+        <!-- Section 6: Local Data Responsibility -->
+        <section class="space-y-3">
+          <h2 class="font-display font-bold text-xl text-app-textPrimary flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-sm">6</span>
+            Local Device Storage & User Responsibility
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            Because MoneyPlan stores your financial ledger locally in an encrypted SQLite database on your device, you are responsible for maintaining your device hardware, safeguarding access credentials, and creating database backup exports prior to formatting or switching devices.
+          </p>
+        </section>
+
+        <!-- Section 7: Governing Law -->
+        <section class="space-y-3 pt-4 border-t border-app-lightBorder">
+          <h2 class="font-display font-bold text-lg text-app-textPrimary">
+            Governing Law & Jurisdiction
+          </h2>
+          <p class="text-sm text-app-textSecondary leading-relaxed">
+            These Terms & Conditions shall be governed by and construed in accordance with the laws of the Republic of Cameroon and applicable commercial regulations within the CEMAC economic region.
+          </p>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-app-textPrimary space-y-1">
+            <div>MoneyPlan Technologies</div>
+            <div class="text-app-textSecondary">Douala, Cameroon (CEMAC Zone)</div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-app-lightBorder bg-white py-8 px-4 sm:px-8 text-xs text-app-textMuted mt-12">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="flex items-center gap-2">
+          <img src="logo.png" alt="MoneyPlan Logo" class="w-5 h-5 rounded-md object-contain">
+          <span class="font-display font-bold text-app-textPrimary">MoneyPlan Mobile</span>
+          <span>© 2026 MoneyPlan Technologies.</span>
+        </div>
+        <div class="flex items-center gap-4 text-app-textSecondary font-medium">
+          <a href="index.html" class="hover:text-app-oceanBlue transition-colors">Home</a>
+          <a href="privacy.html" class="hover:text-app-oceanBlue transition-colors">Privacy Policy</a>
+          <a href="app-release.apk" download="MoneyPlan.apk" class="text-app-oceanBlue font-bold hover:underline">Download APK</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

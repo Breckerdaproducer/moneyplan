@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>MoneyPlan — Give Every Franc a Purpose | Zero-Based Budgeting & Mobile Money</title>
+  <meta name="description" content="MoneyPlan is the zero-based budgeting, Mobile Money savings buckets, and AI financial coach app crafted specifically for Central & West Africa.">
+  <meta name="theme-color" content="#F3F5F9">
+
+  <!-- Real App Logo Favicon -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Outfit, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          screens: {
+            'xs': '420px',
+          },
+          colors: {
+            app: {
+              lightBg: '#F3F5F9',
+              lightCard: '#FFFFFF',
+              lightSurface: '#F8FAFC',
+              lightBorder: '#E5E9F0',
+              textPrimary: '#111827',
+              textSecondary: '#64748B',
+              textMuted: '#94A3B8',
+              neonGreen: '#76E025',
+              neonGreenDark: '#047857',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              oceanBlue: '#0284C7',
+              cobaltSky: '#1D4ED8',
+              skyBlue: '#38BDF8',
+              sapphireBlue: '#2563EB',
+              violetPurple: '#8B5CF6',
+              primaryAmber: '#FFB800',
+              coralExpense: '#EF4444',
+              obsidianCard: '#18181B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'light-card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
+            'light-card-hover': '0 20px 35px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+            'hero': '0 20px 40px -10px rgba(2, 132, 199, 0.35)',
+            'light-dock': '0 20px 36px -4px rgba(15, 23, 42, 0.12), 0 6px 14px -2px rgba(15, 23, 42, 0.06)',
+            'phone': '0 25px 50px -12px rgba(15, 23, 42, 0.2), 0 0 35px rgba(2, 132, 199, 0.1)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* App Gradients */
+    .bg-landscape-hero {
+      background: linear-gradient(180deg, #1D4ED8 0%, #0284C7 45%, #059669 75%, #10B981 100%);
+    }
+
+    .gradient-ocean-title {
+      background: linear-gradient(135deg, #0284C7 0%, #1D4ED8 50%, #047857 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Light Theme Glass Effect */
+    .app-light-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E9F0;
+    }
+
+    .app-light-card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (hover: hover) {
+      .app-light-card-hover:hover {
+        transform: translateY(-4px);
+        border-color: #CBD5E1;
+        box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+      }
+    }
+
+    /* Light Mode Liquid Glass Floating Dock */
+    .app-light-floating-dock {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14), 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Center AI Orb from App Theme */
+    .app-ai-orb {
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #FBCFE8 28%, #C084FC 58%, #60A5FA 82%, #76E025 100%);
+      box-shadow: 0 0 12px rgba(2, 132, 199, 0.25);
+    }
+
+    /* Background Hills in Hero Card */
+    .hill-curve-1 {
+      border-radius: 320px 320px 0 0;
+      background: rgba(4, 120, 87, 0.45);
+    }
+    .hill-curve-2 {
+      border-radius: 280px 280px 0 0;
+      background: rgba(6, 95, 70, 0.65);
+    }
+
+    /* Touch optimizations */
+    input[type="range"] {
+      -webkit-appearance: none;
+      touch-action: pan-x;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0284C7;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+      border: 2px solid #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-app-lightBg text-app-textPrimary font-sans antialiased overflow-x-hidden selection:bg-app-neonGreen selection:text-slate-950">
+
+  <!-- Subtle Atmospheric Gradient Background (Light Theme) -->
+  <div class="fixed w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] rounded-full bg-blue-100/60 blur-[90px] sm:blur-[130px] top-[-50px] left-[-50px] pointer-events-none z-0"></div>
+  <div class="fixed w-[320px] sm:w-[650px] h-[320px] sm:h-[650px] rounded-full bg-emerald-100/50 blur-[100px] sm:blur-[140px] top-[30%] right-[-100px] pointer-events-none z-0"></div>
+  <div class="fixed w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] rounded-full bg-purple-100/40 blur-[90px] sm:blur-[120px] bottom-[10%] left-[-50px] pointer-events-none z-0"></div>
+
+  <!-- Main Container -->
+  <div class="relative z-10">
+
+    <!-- ========================================== -->
+    <!-- 1. NAVIGATION HEADER (AIRY & MOBILE-READY) -->
+    <!-- ========================================== -->
+    <header id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 sm:py-5 px-3 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-white/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between border border-app-lightBorder shadow-light-card">
+          
+          <!-- Clean Logo -->
+          <a href="#" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+            <img src="logo.png" alt="MoneyPlan Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-contain shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-app-textPrimary">Money<span class="text-app-oceanBlue">Plan</span></span>
+          </a>
+
+          <!-- Spacious Nav Links (Desktop) -->
+          <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-app-textSecondary">
+            <a href="#features" class="hover:text-app-oceanBlue transition-colors duration-200">Features</a>
+            <a href="#interactive-demo" class="hover:text-app-oceanBlue transition-colors duration-200">Calculator</a>
+            <a href="#fx-peg" class="hover:text-app-oceanBlue transition-colors duration-200">EUR Fixed Peg</a>
+            <a href="#faq" class="hover:text-app-oceanBlue transition-colors duration-200">FAQ</a>
+          </nav>
+
+          <!-- Right Action: Clean Download Button & Toggle -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <a href="app-release.apk" download="MoneyPlan.apk" class="relative group overflow-hidden rounded-full bg-app-obsidianCard px-4 sm:px-6 py-2 sm:py-2.5 text-white font-extrabold text-xs sm:text-sm shadow-md flex items-center gap-1.5 sm:gap-2 transition-all duration-300 hover:bg-slate-800 hover:scale-105 active:scale-95">
+              <i class="fa-brands fa-android text-app-neonGreen text-sm sm:text-base"></i>
+              <span><span class="hidden xs:inline">Download </span>APK</span>
+              <i class="fa-solid fa-arrow-down text-[10px] sm:text-xs text-app-neonGreen group-hover:translate-y-0.5 transition-transform duration-200"></i>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button id="mobile-toggle" aria-label="Toggle Menu" class="md:hidden w-8 h-8 rounded-full bg-slate-100 border border-app-lightBorder flex items-center justify-center text-slate-700 hover:bg-slate-200 transition-colors focus:outline-none">
+              <i class="fa-solid fa-bars text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden mt-2 bg-white rounded-3xl p-5 shadow-xl border border-app-lightBorder space-y-3.5 transition-all">
+          <a href="#features" class="mobile-nav-link flex items-center justify-between text-sm font-semibold text-app-textPrimary hover:text-app-oceanBlue py-1.5">
+            <span>Features</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </a>
+          <a href="#interactive-demo" class="mobile-nav-link flex items-center justify-between text-sm font-semibold text-app-textPrimary hover:text-app-oceanBlue py-1.5">
+            <span>Franc Allocator</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </a>
+          <a href="#fx-peg" class="mobile-nav-link flex items-center justify-between text-sm font-semibold text-app-textPrimary hover:text-app-oceanBlue py-1.5">
+            <span>EUR Fixed Peg (655.957)</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </a>
+          <a href="#faq" class="mobile-nav-link flex items-center justify-between text-sm font-semibold text-app-textPrimary hover:text-app-oceanBlue py-1.5">
+            <span>FAQ</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </a>
+          <div class="pt-2">
+            <a href="app-release.apk" download="MoneyPlan.apk" class="w-full text-center rounded-full bg-app-obsidianCard text-white font-bold text-sm py-3 flex items-center justify-center gap-2 shadow-md">
+              <i class="fa-brands fa-android text-app-neonGreen"></i> Download APK (66 MB)
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. HERO SECTION                            -->
+    <!-- ========================================== -->
+    <section class="min-h-screen pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-8 flex items-center justify-center">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Hero Text -->
+        <div class="lg:col-span-7 space-y-6 sm:space-y-8 text-center lg:text-left z-10 hero-left">
+          
+          <!-- Main Title -->
+          <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-7xl tracking-tight leading-[1.15] text-app-textPrimary">
+            Give Every <span class="gradient-ocean-title">Franc</span> <br class="hidden sm:inline">a Purpose.
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-sm sm:text-lg lg:text-xl text-app-textSecondary max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            Stop wondering where your salary went. MoneyPlan brings zero-based budgeting, automated <strong class="text-app-textPrimary font-bold">MTN MoMo & Orange Money</strong> lockbox savings, and a 24/7 <strong class="text-app-oceanBlue font-bold">AI Financial Coach</strong> directly to your Android phone.
+          </p>
+
+          <!-- Dual CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
+            <a href="app-release.apk" download="MoneyPlan.apk" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-app-obsidianCard text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-3 shadow-lg hover:bg-slate-800 transition-all duration-300 hover:scale-105 active:scale-95 group">
+              <i class="fa-brands fa-android text-xl sm:text-2xl text-app-neonGreen"></i>
+              <div class="text-left">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-mono text-slate-400 font-bold leading-none">Direct Install</div>
+                <div class="text-sm sm:text-base font-black leading-tight">Download APK (66 MB)</div>
+              </div>
+              <i class="fa-solid fa-download ml-1 text-app-neonGreen group-hover:translate-y-0.5 transition-transform duration-200"></i>
+            </a>
+
+            <a href="#interactive-demo" class="w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl bg-white border border-app-lightBorder hover:border-app-oceanBlue text-app-textPrimary font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 hover:shadow-md hover:scale-105">
+              <i class="fa-solid fa-calculator text-app-oceanBlue"></i>
+              <span>Try Franc Allocator</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="pt-5 border-t border-app-lightBorder grid grid-cols-3 gap-2 sm:gap-4 text-center lg:text-left">
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-3xl text-app-textPrimary">0 CFA</div>
+              <div class="text-[10px] sm:text-xs text-app-textMuted font-medium font-mono">Unallocated Waste</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-3xl text-app-neonGreenDark">100%</div>
+              <div class="text-[10px] sm:text-xs text-app-textMuted font-medium font-mono">Offline SQLite</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-3xl text-app-oceanBlue">655.957</div>
+              <div class="text-[10px] sm:text-xs text-app-textMuted font-medium font-mono">EUR Fixed Peg</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero: Light Theme Phone Mockup With Exact Flutter Components -->
+        <div class="lg:col-span-5 flex justify-center relative hero-right">
+          
+          <!-- Soft Ambient Glow -->
+          <div class="absolute w-60 sm:w-72 h-60 sm:h-72 rounded-full bg-blue-200/50 blur-3xl -z-10"></div>
+          <div class="absolute w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-emerald-100/60 blur-3xl -z-10 bottom-0"></div>
+
+          <!-- Phone Chassis (Slate Frame) -->
+          <div class="w-full max-w-[320px] sm:max-w-[360px] rounded-[44px] sm:rounded-[50px] p-2.5 sm:p-3 bg-gradient-to-b from-slate-200 via-slate-100 to-slate-200 border-4 border-slate-300/80 shadow-phone relative">
+            
+            <!-- Dynamic Island / Speaker Pill -->
+            <div class="absolute top-5 sm:top-6 left-1/2 -translate-x-1/2 w-24 sm:w-28 h-4 sm:h-5 bg-slate-900 rounded-full z-30 flex items-center justify-between px-2.5 sm:px-3">
+              <div class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-slate-800"></div>
+              <div class="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-app-neonGreen"></div>
+            </div>
+
+            <!-- Screen Area (App Light Canvas #F3F5F9) -->
+            <div class="w-full bg-app-lightBg rounded-[36px] sm:rounded-[40px] overflow-hidden pt-6 sm:pt-7 pb-3.5 sm:pb-4 px-3 sm:px-3.5 flex flex-col justify-between border border-slate-200 relative min-h-[580px] sm:min-h-[660px]">
+              
+              <!-- 1. Header Bar with Logo Icon -->
+              <div class="space-y-2.5 sm:space-y-3 pt-1 sm:pt-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2 sm:gap-2.5">
+                    <img src="logo.png" alt="MoneyPlan App Avatar" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-contain p-0.5 border-2 border-white shadow-sm bg-white">
+                    <div>
+                      <div class="text-[9px] sm:text-[10px] text-app-textMuted font-medium leading-none">Good morning</div>
+                      <div class="text-xs sm:text-sm font-extrabold text-app-textPrimary mt-0.5">Alex Rivera</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 sm:gap-2">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-app-lightBorder flex items-center justify-center text-slate-600 text-xs shadow-sm">
+                      <i class="fa-solid fa-gear text-[11px]"></i>
+                    </div>
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-app-lightBorder flex items-center justify-center text-slate-600 text-xs shadow-sm relative">
+                      <i class="fa-regular fa-bell text-[11px]"></i>
+                      <span class="w-2 h-2 rounded-full bg-app-coralExpense absolute top-1 right-1"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. SCENIC INFLOW HERO CARD (Exact Flutter Gradient) -->
+                <div class="w-full rounded-[22px] sm:rounded-[24px] bg-landscape-hero p-3.5 sm:p-4 text-white relative overflow-hidden shadow-hero">
+                  <!-- Vector Rolling Hills Background -->
+                  <div class="absolute -bottom-8 -left-10 -right-10 h-24 hill-curve-1 pointer-events-none"></div>
+                  <div class="absolute -bottom-10 -left-6 -right-6 h-20 hill-curve-2 pointer-events-none"></div>
+
+                  <div class="relative z-10 space-y-2.5 sm:space-y-3">
+                    <!-- Top Row -->
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <div class="text-[10px] sm:text-[11px] text-white/85 font-semibold">Monthly Inflow</div>
+                        <div class="text-xl sm:text-2xl font-mono font-black text-white tracking-tight mt-0.5">350,000 CFA</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="text-[9px] sm:text-[10px] text-white/80">Monthly target</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-white font-mono">100,000 CFA</div>
+                        <div class="w-16 sm:w-20 h-1.5 bg-white/25 rounded-full mt-1 overflow-hidden">
+                          <div class="h-full bg-app-neonGreen w-[73%]"></div>
+                        </div>
+                        <div class="text-[8px] sm:text-[9px] text-white/85 mt-0.5 font-mono">73% of target</div>
+                      </div>
+                    </div>
+
+                    <!-- Breakdown Pills -->
+                    <div class="pt-1 flex items-center justify-between text-[8px] sm:text-[9px] font-mono border-t border-white/20">
+                      <span class="px-1.5 sm:px-2 py-0.5 rounded-full bg-black/25">Salary: 250k</span>
+                      <span class="px-1.5 sm:px-2 py-0.5 rounded-full bg-black/25">Side: 40k</span>
+                      <span class="px-1.5 sm:px-2 py-0.5 rounded-full bg-black/25">Freelance: 60k</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. OBSIDIAN AI SUGGESTIONS CARD (#18181B) -->
+                <div class="rounded-[18px] sm:rounded-[20px] bg-app-obsidianCard p-2.5 sm:p-3 flex items-center justify-between shadow-md text-white">
+                  <div class="flex items-center gap-2 sm:gap-2.5">
+                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 flex items-center justify-center text-white text-[10px] sm:text-xs shrink-0">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                      <div class="text-[11px] sm:text-xs font-extrabold leading-tight">AI Suggestions</div>
+                      <div class="text-[9px] sm:text-[10px] text-white/70 truncate max-w-[150px] sm:max-w-[190px]">Received payment. Allocate 30% to savings.</div>
+                    </div>
+                  </div>
+                  <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/15 flex items-center justify-center text-white text-[9px] sm:text-[10px] shrink-0">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </div>
+                </div>
+
+                <!-- 4. THREE KEY METRIC STATS ROW (WHITE CARDS) -->
+                <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <div class="rounded-xl sm:rounded-2xl bg-white border border-app-lightBorder p-2 sm:p-2.5 text-left shadow-sm">
+                    <div class="flex items-center justify-between text-[10px] text-app-textMuted mb-0.5">
+                      <i class="fa-solid fa-chart-pie text-app-oceanBlue text-[9px] sm:text-[11px]"></i>
+                      <span class="text-[8px] sm:text-[9px] text-app-neonGreenDark font-mono font-bold">+12%</span>
+                    </div>
+                    <div class="text-[11px] sm:text-xs font-mono font-extrabold text-app-textPrimary">0 CFA</div>
+                    <div class="text-[8px] sm:text-[9px] text-app-textMuted leading-none mt-0.5">Unallocated</div>
+                  </div>
+
+                  <div class="rounded-xl sm:rounded-2xl bg-white border border-app-lightBorder p-2 sm:p-2.5 text-left shadow-sm">
+                    <div class="flex items-center justify-between text-[10px] text-app-textMuted mb-0.5">
+                      <i class="fa-solid fa-money-bill-wave text-emerald-600 text-[9px] sm:text-[11px]"></i>
+                      <span class="text-[8px] sm:text-[9px] text-app-oceanBlue font-mono font-bold">+8.4%</span>
+                    </div>
+                    <div class="text-[11px] sm:text-xs font-mono font-extrabold text-app-textPrimary">350k CFA</div>
+                    <div class="text-[8px] sm:text-[9px] text-app-textMuted leading-none mt-0.5">Allocated</div>
+                  </div>
+
+                  <div class="rounded-xl sm:rounded-2xl bg-white border border-app-lightBorder p-2 sm:p-2.5 text-left shadow-sm">
+                    <div class="flex items-center justify-between text-[10px] text-app-textMuted mb-0.5">
+                      <i class="fa-solid fa-arrow-trend-up text-amber-500 text-[9px] sm:text-[11px]"></i>
+                    </div>
+                    <div class="text-[11px] sm:text-xs font-mono font-extrabold text-emerald-700">30%</div>
+                    <div class="text-[8px] sm:text-[9px] text-app-textMuted leading-none mt-0.5">Savings Rate</div>
+                  </div>
+                </div>
+
+                <!-- 5. PURPOSE ALLOCATION ITEM (WHITE CARD) -->
+                <div class="rounded-xl sm:rounded-2xl bg-white border border-app-lightBorder p-2 sm:p-2.5 flex items-center justify-between shadow-sm">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 flex items-center justify-center text-app-oceanBlue text-xs shrink-0">
+                      <i class="fa-solid fa-house-shield"></i>
+                    </div>
+                    <div>
+                      <div class="text-[10px] sm:text-[11px] font-bold text-app-textPrimary">Fixed Housing & Bills</div>
+                      <div class="text-[8px] sm:text-[9px] text-app-textMuted font-mono">35% of total inflow</div>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <span class="px-1.5 py-0.5 rounded bg-blue-50 text-app-oceanBlue text-[7px] sm:text-[8px] font-mono font-bold border border-blue-100">FIXED</span>
+                    <div class="text-[10px] sm:text-[11px] font-mono font-bold text-app-textPrimary mt-0.5">122,500 CFA</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. LIQUID GLASS FLOATING DOCK (WHITE THEME) -->
+              <div class="w-full app-light-floating-dock rounded-full p-1.5 sm:p-2 flex items-center justify-around mt-2 sm:mt-3">
+                <!-- Home -->
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-900 flex items-center justify-center text-white text-[10px] sm:text-xs">
+                  <i class="fa-solid fa-house"></i>
+                </div>
+                <!-- Timeline Calendar -->
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-slate-500 text-[10px] sm:text-xs">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <!-- Center AI Liquid Glass Orb -->
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full app-ai-orb p-0.5 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+                  <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-app-oceanBlue text-[10px] sm:text-xs shadow-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles text-app-oceanBlue"></i>
+                  </div>
+                </div>
+                <!-- Budget Planner -->
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-slate-500 text-[10px] sm:text-xs">
+                  <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <!-- Quick Purpose Action (+) -->
+                <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-app-obsidianCard flex items-center justify-center text-white text-[10px] sm:text-xs shadow-md">
+                  <i class="fa-solid fa-plus"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. INTERACTIVE FRANC CALCULATOR (WHITE)    -->
+    <!-- ========================================== -->
+    <section id="interactive-demo" class="py-16 sm:py-24 px-4 sm:px-8 border-t border-app-lightBorder relative">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="text-center space-y-3 sm:space-y-4 mb-10 sm:mb-14">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-app-oceanBlue text-[11px] sm:text-xs font-mono font-bold uppercase">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Zero-Based Franc Simulator
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-app-textPrimary">
+            See How Your Francs Get Assigned
+          </h2>
+          <p class="text-app-textSecondary max-w-xl mx-auto text-xs sm:text-base">
+            Type or slide your monthly income below to experience MoneyPlan's mathematical purpose-driven allocation rule.
+          </p>
+        </div>
+
+        <!-- Calculator Card (White Theme) -->
+        <div class="app-light-card rounded-3xl p-5 sm:p-10 shadow-light-card border border-app-lightBorder">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            
+            <!-- Left Controls -->
+            <div class="lg:col-span-6 space-y-5 sm:space-y-6">
+              <div>
+                <label class="block text-xs font-bold font-mono text-app-textSecondary uppercase mb-2">Monthly Inflow / Salary (CFA)</label>
+                <div class="relative">
+                  <input type="number" id="income-input" value="350000" step="10000" min="20000" max="3000000" class="w-full bg-slate-50 border-2 border-slate-200 focus:border-app-oceanBlue rounded-2xl py-3.5 sm:py-4 pl-4 sm:pl-5 pr-16 sm:pr-20 text-xl sm:text-2xl font-mono font-extrabold text-app-textPrimary outline-none transition-all">
+                  <span class="absolute right-4 sm:right-5 top-1/2 -translate-y-1/2 text-app-oceanBlue font-bold font-mono text-xs sm:text-sm">FCFA</span>
+                </div>
+              </div>
+
+              <!-- Slider -->
+              <div>
+                <input type="range" id="income-slider" min="50000" max="2000000" step="10000" value="350000" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-app-oceanBlue">
+                <div class="flex justify-between text-[10px] sm:text-[11px] font-mono text-app-textMuted mt-2">
+                  <span>50,000 CFA</span>
+                  <span>1,000,000 CFA</span>
+                  <span>2,000,000 CFA</span>
+                </div>
+              </div>
+
+              <!-- Template Presets -->
+              <div>
+                <div class="text-xs font-bold text-app-textSecondary mb-2">Preset Life Templates:</div>
+                <div class="flex flex-wrap gap-2">
+                  <button class="preset-btn px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-app-oceanBlue hover:bg-blue-50 transition-all" data-amount="100000">Student (100k)</button>
+                  <button class="preset-btn px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-app-oceanBlue hover:bg-blue-50 transition-all" data-amount="350000">Executive (350k)</button>
+                  <button class="preset-btn px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-app-oceanBlue hover:bg-blue-50 transition-all" data-amount="800000">Trader / Tech (800k)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Output (Light Box) -->
+            <div class="lg:col-span-6 bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3.5 sm:space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <span class="text-xs font-bold uppercase font-mono text-app-textMuted">Zero-Based Result</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono font-extrabold text-[11px] sm:text-xs">
+                  <i class="fa-solid fa-check-double mr-1"></i> 0 CFA UNALLOCATED
+                </span>
+              </div>
+
+              <!-- Fixed Housing (35%) -->
+              <div class="space-y-1 sm:space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-700 truncate pr-2"><i class="fa-solid fa-house text-app-oceanBlue mr-1"></i> Fixed Housing (35%)</span>
+                  <span id="alloc-fixed" class="font-mono text-app-oceanBlue font-bold shrink-0">122,500 CFA</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full bg-app-oceanBlue rounded-full" style="width: 35%"></div>
+                </div>
+              </div>
+
+              <!-- Savings Bucket (30%) -->
+              <div class="space-y-1 sm:space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-700 truncate pr-2"><i class="fa-solid fa-piggy-bank text-emerald-600 mr-1"></i> Growth Savings (30%)</span>
+                  <span id="alloc-savings" class="font-mono text-emerald-600 font-bold shrink-0">105,000 CFA</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full bg-emerald-500 rounded-full" style="width: 30%"></div>
+                </div>
+              </div>
+
+              <!-- Living Food (25%) -->
+              <div class="space-y-1 sm:space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-700 truncate pr-2"><i class="fa-solid fa-basket-shopping text-app-violetPurple mr-1"></i> Living & Food (25%)</span>
+                  <span id="alloc-living" class="font-mono text-app-violetPurple font-bold shrink-0">87,500 CFA</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full bg-app-violetPurple rounded-full" style="width: 25%"></div>
+                </div>
+              </div>
+
+              <!-- Buffer (10%) -->
+              <div class="space-y-1 sm:space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-700 truncate pr-2"><i class="fa-solid fa-shield-heart text-amber-500 mr-1"></i> Emergency Buffer (10%)</span>
+                  <span id="alloc-buffer" class="font-mono text-amber-600 font-bold shrink-0">35,000 CFA</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+                  <div class="h-full bg-amber-400 rounded-full" style="width: 10%"></div>
+                </div>
+              </div>
+
+              <!-- Total Row -->
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+                <span class="text-app-textMuted font-medium">100% Inflow Fully Assigned</span>
+                <span id="alloc-total" class="font-mono font-black text-sm text-app-textPrimary">350,000 CFA</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. CORE FEATURES (WHITE BENTO CARDS)       -->
+    <!-- ========================================== -->
+    <section id="features" class="py-16 sm:py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      
+      <div class="text-center space-y-3 sm:space-y-4 mb-12 sm:mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-app-neonGreenDark text-[11px] sm:text-xs font-mono font-bold uppercase">
+          <i class="fa-solid fa-cube"></i> App Architecture & Features
+        </div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-app-textPrimary">
+          Built for African Financial Realities
+        </h2>
+        <p class="text-app-textSecondary max-w-2xl mx-auto text-xs sm:text-base">
+          From salary day in Douala to tontines in Yaoundé, MoneyPlan is designed for how we actually manage money.
+        </p>
+      </div>
+
+      <!-- Bento Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        
+        <!-- 1. Zero-Based Allocation -->
+        <div class="app-light-card app-light-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between feature-card shadow-light-card">
+          <div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 text-xl sm:text-2xl mb-5 sm:mb-6 shadow-sm">
+              <i class="fa-solid fa-circle-nodes"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-app-textPrimary mb-2">Zero-Based Franc Budgeting</h3>
+            <p class="text-app-textSecondary text-xs sm:text-sm leading-relaxed">
+              Every franc receives a job before the month starts. Categorize by <span class="text-app-oceanBlue font-bold">FIXED</span>, <span class="text-app-violetPurple font-bold">PERCENT</span>, and <span class="text-emerald-600 font-bold">HYBRID</span> rules to eliminate leakage.
+            </p>
+          </div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-app-lightBorder flex items-center justify-between text-xs text-emerald-700 font-mono font-bold">
+            <span>0 CFA Unallocated Target</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </div>
+        </div>
+
+        <!-- 2. Mobile Money Lockbox -->
+        <div class="app-light-card app-light-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between feature-card shadow-light-card" id="savings-buckets">
+          <div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-500 text-xl sm:text-2xl mb-5 sm:mb-6 shadow-sm">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-app-textPrimary mb-2">Lockbox Savings Buckets</h3>
+            <p class="text-app-textSecondary text-xs sm:text-sm leading-relaxed">
+              Fund goals directly with MTN MoMo and Orange Money. Funds are mathematically locked until your target is 100% completed to protect you from impulse withdrawals.
+            </p>
+          </div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-app-lightBorder flex items-center justify-between text-xs text-amber-600 font-mono font-bold">
+            <span>MTN & Orange Direct USSD</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </div>
+        </div>
+
+        <!-- 3. AI African Financial Coach -->
+        <div class="app-light-card app-light-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between feature-card shadow-light-card">
+          <div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-app-violetPurple text-xl sm:text-2xl mb-5 sm:mb-6 shadow-sm">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-app-textPrimary mb-2">24/7 AI African Money Coach</h3>
+            <p class="text-app-textSecondary text-xs sm:text-sm leading-relaxed">
+              Ask questions in French or English regarding Cameroon rent negotiations, inflation defense, tontine payout budgeting, or side-hustle taxes.
+            </p>
+          </div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-app-lightBorder flex items-center justify-between text-xs text-app-violetPurple font-mono font-bold">
+            <span>Local Financial Intelligence</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </div>
+        </div>
+
+        <!-- 4. CFA Fixed Peg FX Engine -->
+        <div class="app-light-card app-light-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between feature-card shadow-light-card">
+          <div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-app-oceanBlue text-xl sm:text-2xl mb-5 sm:mb-6 shadow-sm">
+              <i class="fa-solid fa-money-bill-transfer"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-app-textPrimary mb-2">Live CFA & EUR Fixed Peg (655.957)</h3>
+            <p class="text-app-textSecondary text-xs sm:text-sm leading-relaxed">
+              Real-time foreign exchange converter featuring the guaranteed BEAC & BCEAO parity (1 EUR = 655.957 XAF) alongside live USD, GBP, CAD, NGN, and GHS rates.
+            </p>
+          </div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-app-lightBorder flex items-center justify-between text-xs text-app-oceanBlue font-mono font-bold">
+            <span>Guaranteed Fixed Parity</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </div>
+        </div>
+
+        <!-- 5. Smart Timeline Calendar -->
+        <div class="app-light-card app-light-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between feature-card shadow-light-card">
+          <div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 text-xl sm:text-2xl mb-5 sm:mb-6 shadow-sm">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-app-textPrimary mb-2">Smart Timeline & Bills Calendar</h3>
+            <p class="text-app-textSecondary text-xs sm:text-sm leading-relaxed">
+              Track due bills (ENEO electricity, Camwater, WiFi), expected salary dates, and goal deposits with visual status heatmaps so you're never surprised.
+            </p>
+          </div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-app-lightBorder flex items-center justify-between text-xs text-emerald-700 font-mono font-bold">
+            <span>Monthly Heatmap Schedule</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </div>
+        </div>
+
+        <!-- 6. 100% Offline SQLite & Biometrics -->
+        <div class="app-light-card app-light-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between feature-card shadow-light-card">
+          <div>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-500 text-xl sm:text-2xl mb-5 sm:mb-6 shadow-sm">
+              <i class="fa-solid fa-fingerprint"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-app-textPrimary mb-2">Offline SQLite & Biometric Lock</h3>
+            <p class="text-app-textSecondary text-xs sm:text-sm leading-relaxed">
+              Network drops in Cameroon won't stop you. All your data is stored locally in encrypted SQLite with instant biometric fingerprint / Face ID unlock.
+            </p>
+          </div>
+          <div class="mt-5 sm:mt-6 pt-4 border-t border-app-lightBorder flex items-center justify-between text-xs text-rose-600 font-mono font-bold">
+            <span>Zero-Cloud Dependency</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. LIVE CFA FIXED PEG CONVERTER (WHITE)    -->
+    <!-- ========================================== -->
+    <section id="fx-peg" class="py-16 sm:py-20 px-4 sm:px-8 border-t border-app-lightBorder relative">
+      <div class="max-w-4xl mx-auto">
+        <div class="app-light-card rounded-3xl p-5 sm:p-12 shadow-light-card border border-app-lightBorder">
+          
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 border-b border-app-lightBorder pb-6 sm:pb-8">
+            <div>
+              <div class="text-[11px] sm:text-xs font-mono font-bold uppercase text-app-oceanBlue mb-1">Central & West African Monetary Union</div>
+              <h3 class="font-display font-extrabold text-xl sm:text-3xl text-app-textPrimary">Live CFA Franc Peg Calculator</h3>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 shrink-0">
+              <span class="text-xl sm:text-2xl">💶</span>
+              <div class="text-left">
+                <div class="text-[9px] sm:text-[10px] text-app-textMuted font-mono">Guaranteed Parity</div>
+                <div class="text-xs sm:text-sm font-bold text-app-textPrimary font-mono">1 EUR = 655.957 XAF</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Converter Form -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-center mt-6 sm:mt-8">
+            
+            <div class="sm:col-span-5 space-y-1.5 sm:space-y-2">
+              <label class="text-xs font-bold font-mono text-app-textSecondary">Foreign Currency</label>
+              <div class="flex gap-2">
+                <input type="number" id="fx-input" value="100" class="w-full bg-slate-50 border border-slate-200 focus:border-app-oceanBlue rounded-xl p-3 sm:p-3.5 font-mono font-bold text-sm sm:text-base text-app-textPrimary outline-none">
+                <select id="fx-currency" class="bg-white border border-slate-200 rounded-xl px-2.5 sm:px-3 text-xs sm:text-sm font-bold text-app-textPrimary outline-none cursor-pointer">
+                  <option value="655.957" selected>EUR (€)</option>
+                  <option value="605.50">USD ($)</option>
+                  <option value="785.20">GBP (£)</option>
+                  <option value="445.10">CAD (C$)</option>
+                  <option value="0.42">NGN (₦)</option>
+                  <option value="40.20">GHS (₵)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 flex justify-center py-1 sm:py-0">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-50 text-app-oceanBlue flex items-center justify-center text-sm sm:text-lg border border-blue-100">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+              </div>
+            </div>
+
+            <div class="sm:col-span-5 space-y-1.5 sm:space-y-2">
+              <label class="text-xs font-bold font-mono text-app-textSecondary">Equivalent in CFA Francs</label>
+              <div class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-3.5 flex items-center justify-between">
+                <span id="fx-result" class="font-mono font-extrabold text-lg sm:text-xl text-emerald-600">65,595.70</span>
+                <span class="text-xs font-bold font-mono text-app-textMuted">FCFA</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. APK DOWNLOAD HERO CARD (HIGH CONTRAST)  -->
+    <!-- ========================================== -->
+    <section id="download" class="py-16 sm:py-24 px-4 sm:px-8 relative">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="rounded-3xl p-6 sm:p-14 bg-app-obsidianCard text-white shadow-2xl relative overflow-hidden text-center sm:text-left">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            
+            <div class="lg:col-span-8 space-y-5 sm:space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-app-neonGreen text-[11px] sm:text-xs font-mono font-bold uppercase">
+                <i class="fa-solid fa-download"></i> Official Direct APK Package
+              </div>
+
+              <h2 class="font-display font-black text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                Take Complete Control of Your Francs Today.
+              </h2>
+
+              <p class="text-slate-300 text-xs sm:text-base leading-relaxed">
+                Download the official APK file directly to your Android device. Lightweight (66 MB), ultra-secure, with no mandatory Google account needed.
+              </p>
+
+              <!-- Download Button -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+                <a href="app-release.apk" download="MoneyPlan.apk" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-app-neonGreen via-emerald-400 to-app-oceanBlue text-slate-950 font-black text-sm sm:text-base flex items-center justify-center gap-3 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 group">
+                  <i class="fa-brands fa-android text-xl sm:text-2xl text-slate-950"></i>
+                  <div class="text-left">
+                    <div class="text-[9px] sm:text-[10px] uppercase tracking-wider font-mono text-slate-900 font-bold leading-none">Android 7.0+ (ARM64 & x86_64)</div>
+                    <div class="text-sm sm:text-base font-black leading-tight">Download app-release.apk</div>
+                  </div>
+                  <i class="fa-solid fa-arrow-down-to-line ml-1.5 text-slate-950 group-hover:translate-y-1 transition-transform duration-200"></i>
+                </a>
+
+                <div class="text-[11px] sm:text-xs text-slate-400 font-mono text-center sm:text-left">
+                  <div>Package: <span class="text-slate-200 font-semibold">com.moneyplan.mobile</span></div>
+                  <div>Version: <span class="text-app-neonGreen font-bold">v1.2.0 (Release Build • 66 MB)</span></div>
+                </div>
+              </div>
+
+              <!-- 3-Step Install Instruction -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-3 text-xs text-slate-300 font-medium text-left">
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex sm:block items-center gap-2">
+                  <span class="text-app-neonGreen font-bold font-mono">1.</span> Tap Download APK
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex sm:block items-center gap-2">
+                  <span class="text-app-neonGreen font-bold font-mono">2.</span> Enable browser install
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex sm:block items-center gap-2">
+                  <span class="text-app-neonGreen font-bold font-mono">3.</span> Launch & enjoy zero-waste
+                </div>
+              </div>
+            </div>
+
+            <!-- Right App Logo Display -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center space-y-3 pt-4 lg:pt-0">
+              <div class="p-3 sm:p-4 bg-white rounded-3xl shadow-2xl">
+                <img src="logo.png" alt="MoneyPlan App Logo" class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-contain shadow-sm">
+              </div>
+              <span class="text-xs font-mono text-slate-400">MoneyPlan for Android</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 7. FREQUENTLY ASKED QUESTIONS (WHITE)      -->
+    <!-- ========================================== -->
+    <section id="faq" class="py-16 sm:py-20 px-4 sm:px-8 max-w-4xl mx-auto border-t border-app-lightBorder">
+      <div class="text-center space-y-3 sm:space-y-4 mb-10 sm:mb-14">
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-app-textPrimary">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-app-textSecondary text-xs sm:text-sm">Everything you need to know about MoneyPlan and the APK installation.</p>
+      </div>
+
+      <div class="space-y-3.5 sm:space-y-4">
+        
+        <!-- FAQ 1 -->
+        <div class="app-light-card rounded-2xl overflow-hidden faq-item shadow-sm">
+          <button class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-app-textPrimary hover:text-app-oceanBlue transition-colors faq-btn">
+            <span class="pr-2">What is Zero-Based Budgeting in MoneyPlan?</span>
+            <i class="fa-solid fa-plus text-xs transition-transform duration-300 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="px-4 sm:px-6 pb-4 text-app-textSecondary text-xs sm:text-sm leading-relaxed hidden faq-content">
+            Zero-based budgeting means your Income minus your Purpose Allocations equals 0 CFA. Before your month starts, every single franc is assigned to a specific bucket (Fixed Bills, Savings, Living, or Emergency Buffer) so no money slips away mysteriously.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="app-light-card rounded-2xl overflow-hidden faq-item shadow-sm">
+          <button class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-app-textPrimary hover:text-app-oceanBlue transition-colors faq-btn">
+            <span class="pr-2">How does Mobile Money deposit & withdrawal work?</span>
+            <i class="fa-solid fa-plus text-xs transition-transform duration-300 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="px-4 sm:px-6 pb-4 text-app-textSecondary text-xs sm:text-sm leading-relaxed hidden faq-content">
+            MoneyPlan integrates directly with the Campay gateway. When you deposit into a goal bucket, an official USSD push prompt appears on your MTN MoMo or Orange Money phone asking for your secret PIN. When your goal is reached, you can withdraw your funds back to your wallet instantly.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="app-light-card rounded-2xl overflow-hidden faq-item shadow-sm">
+          <button class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-app-textPrimary hover:text-app-oceanBlue transition-colors faq-btn">
+            <span class="pr-2">Does MoneyPlan work without an Internet connection?</span>
+            <i class="fa-solid fa-plus text-xs transition-transform duration-300 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="px-4 sm:px-6 pb-4 text-app-textSecondary text-xs sm:text-sm leading-relaxed hidden faq-content">
+            Yes! 100%. MoneyPlan uses an encrypted local SQLite database. You can record expenses, tweak your budget, and consult offline analytics anywhere, anytime. Online connectivity is only needed when making live Mobile Money transfers or asking the AI Coach.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="app-light-card rounded-2xl overflow-hidden faq-item shadow-sm">
+          <button class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left font-bold text-sm sm:text-base flex items-center justify-between text-app-textPrimary hover:text-app-oceanBlue transition-colors faq-btn">
+            <span class="pr-2">How do I install the APK file on my Android phone?</span>
+            <i class="fa-solid fa-plus text-xs transition-transform duration-300 text-slate-500 shrink-0"></i>
+          </button>
+          <div class="px-4 sm:px-6 pb-4 text-app-textSecondary text-xs sm:text-sm leading-relaxed hidden faq-content">
+            Tap the "Download APK" button. When the download completes, tap the file in your notifications or Downloads folder. If prompted, tap "Settings" and enable "Allow from this source", then tap "Install".
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 8. FOOTER (WHITE THEME)                    -->
+    <!-- ========================================== -->
+    <footer class="border-t border-app-lightBorder bg-white py-8 sm:py-12 px-4 sm:px-8 text-xs text-app-textMuted">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 text-center sm:text-left">
+        
+        <!-- Logo & Copyright -->
+        <div class="flex items-center gap-2.5">
+          <img src="logo.png" alt="MoneyPlan Logo" class="w-6 h-6 rounded-lg object-contain">
+          <span class="font-display font-bold text-sm text-app-textPrimary">Money<span class="text-app-oceanBlue">Plan</span> Mobile</span>
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <span class="hidden sm:inline">© 2026 MoneyPlan Technologies.</span>
+        </div>
+
+        <div class="sm:hidden text-[11px] text-slate-400">
+          © 2026 MoneyPlan Technologies. All rights reserved.
+        </div>
+
+        <!-- Quick Links -->
+        <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6 font-medium text-app-textSecondary text-[11px] sm:text-xs">
+          <a href="#features" class="hover:text-app-oceanBlue transition-colors">Features</a>
+          <a href="#fx-peg" class="hover:text-app-oceanBlue transition-colors">CFA Peg</a>
+          <a href="privacy.html" class="hover:text-app-oceanBlue transition-colors">Privacy Policy</a>
+          <a href="terms.html" class="hover:text-app-oceanBlue transition-colors">Terms of Service</a>
+          <a href="app-release.apk" download="MoneyPlan.apk" class="text-app-oceanBlue font-bold hover:underline">Download APK</a>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 9. GSAP & INTERACTIVE SCRIPTING            -->
+  <!-- ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // Register GSAP plugins
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Navbar Shadow on Scroll
+      const nav = document.getElementById('main-nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          nav.classList.add('py-2');
+          nav.classList.remove('py-3', 'sm:py-5');
+        } else {
+          nav.classList.add('py-3', 'sm:py-5');
+          nav.classList.remove('py-2');
+        }
+      });
+
+      // 2. Mobile Menu Toggle & Auto Close on Navigation
+      const toggleBtn = document.getElementById('mobile-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (toggleBtn && mobileMenu) {
+        toggleBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close dropdown when any link is clicked
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // 3. Hero GSAP Intro Animations (Clean & Smooth)
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.hero-left > *', {
+        y: 25,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.8
+      })
+      .from('.hero-right', {
+        y: 35,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power2.out'
+      }, '-=0.5');
+
+      // 4. Feature Cards Scroll Reveal
+      gsap.utils.toArray('.feature-card').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 90%',
+            toggleActions: 'play none none reverse'
+          },
+          y: 25,
+          opacity: 0,
+          duration: 0.6,
+          delay: (i % 3) * 0.1,
+          ease: 'power2.out'
+        });
+      });
+
+      // 5. Interactive Franc Calculator Logic
+      const incomeInput = document.getElementById('income-input');
+      const incomeSlider = document.getElementById('income-slider');
+      const allocFixed = document.getElementById('alloc-fixed');
+      const allocSavings = document.getElementById('alloc-savings');
+      const allocLiving = document.getElementById('alloc-living');
+      const allocBuffer = document.getElementById('alloc-buffer');
+      const allocTotal = document.getElementById('alloc-total');
+
+      function formatCFA(amount) {
+        return Math.round(amount).toLocaleString('en-US') + ' CFA';
+      }
+
+      function updateAllocations(value) {
+        const val = parseFloat(value) || 0;
+        const fixed = val * 0.35;
+        const savings = val * 0.30;
+        const living = val * 0.25;
+        const buffer = val * 0.10;
+
+        allocFixed.textContent = formatCFA(fixed);
+        allocSavings.textContent = formatCFA(savings);
+        allocLiving.textContent = formatCFA(living);
+        allocBuffer.textContent = formatCFA(buffer);
+        allocTotal.textContent = formatCFA(val);
+
+        incomeInput.value = val;
+        incomeSlider.value = val;
+      }
+
+      if (incomeInput && incomeSlider) {
+        incomeInput.addEventListener('input', (e) => {
+          updateAllocations(e.target.value);
+        });
+
+        incomeSlider.addEventListener('input', (e) => {
+          updateAllocations(e.target.value);
+        });
+      }
+
+      // Presets
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const amount = e.currentTarget.getAttribute('data-amount');
+          updateAllocations(amount);
+        });
+      });
+
+      // 6. Live FX Peg Converter Logic
+      const fxInput = document.getElementById('fx-input');
+      const fxCurrency = document.getElementById('fx-currency');
+      const fxResult = document.getElementById('fx-result');
+
+      function calculateFx() {
+        if (!fxInput || !fxCurrency || !fxResult) return;
+        const amount = parseFloat(fxInput.value) || 0;
+        const rate = parseFloat(fxCurrency.value) || 655.957;
+        const cfa = (amount * rate).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        fxResult.textContent = cfa;
+      }
+
+      if (fxInput && fxCurrency) {
+        fxInput.addEventListener('input', calculateFx);
+        fxCurrency.addEventListener('change', calculateFx);
+      }
+
+      // 7. FAQ Accordion Interaction
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const btn = item.querySelector('.faq-btn');
+        const content = item.querySelector('.faq-content');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+          const isOpen = !content.classList.contains('hidden');
+          
+          // Close all others
+          document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+          document.querySelectorAll('.faq-btn i').forEach(ic => ic.className = 'fa-solid fa-plus text-xs transition-transform duration-300 text-slate-500 shrink-0');
+
+          if (!isOpen) {
+            content.classList.remove('hidden');
+            icon.className = 'fa-solid fa-minus text-xs transition-transform duration-300 text-app-oceanBlue shrink-0';
+            gsap.from(content, { opacity: 0, y: -6, duration: 0.2 });
+          }
+        });
+      });
+
+    });
+  </script>
+</body>
+</html>
